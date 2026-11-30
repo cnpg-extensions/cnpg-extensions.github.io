@@ -17,7 +17,7 @@ CNPG Extensions follows the same verification, SBOM, and provenance conventions 
 
 Use the same commands you use for your PostgreSQL container: Cosign to verify signatures, Docker Buildx to extract SBOMs and inspect provenance, Grype to check advisories, and Grant to report licenses. Supply the appropriate image reference and publisher identity. [CloudNativePG’s image inspection and verification instructions](https://cloudnative-pg.io/docs/current/installation_upgrade/#verifying-postgresql-operand-images) and the [SBOM generator’s inspection guide](https://github.com/cnpg-extensions/cnpg-sbom-generator#inspect-an-image) describe the shared workflow. For publisher-specific details, see the [CNPG Extensions SBOM and authenticity documentation](https://github.com/cnpg-extensions/postgres-extensions-containers#sboms-and-authenticity).
 
-See example captured command output for [OGR FDW](https://github.com/cnpg-extensions/postgres-extensions-containers/blob/main/examples/sbom-reports.txt) and [pg_parquet](https://github.com/cnpg-extensions/postgres-extensions-containers/blob/main/examples/pg-parquet-sbom-reports.txt), including vulnerability and license reports.
+See example captured command output for [http](https://github.com/cnpg-extensions/postgres-extensions-containers/blob/main/examples/sbom-reports.txt) and [pg_parquet](https://github.com/cnpg-extensions/postgres-extensions-containers/blob/main/examples/pg-parquet-sbom-reports.txt), including vulnerability and license reports.
 
 ## Find the image reference {#find-the-image-reference}
 

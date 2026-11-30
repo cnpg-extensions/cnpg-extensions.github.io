@@ -16,8 +16,8 @@ class OverviewMetadataTests(unittest.TestCase):
         self.assertEqual(result['unknownPackages'], 1)
 
     def test_debian_source_comes_from_purl_not_binary_name(self):
-        package = {'externalRefs': [{'referenceType': 'purl', 'referenceLocator': 'pkg:deb/debian/postgresql-18-ogr-fdw@1.0?upstream=pgsql-ogr-fdw&arch=amd64'}]}
-        self.assertEqual(deb_identity(package), ('postgresql-18-ogr-fdw', 'pgsql-ogr-fdw'))
+        package = {'externalRefs': [{'referenceType': 'purl', 'referenceLocator': 'pkg:deb/debian/postgresql-18-cron@1.0?upstream=pg-cron&arch=amd64'}]}
+        self.assertEqual(deb_identity(package), ('postgresql-18-cron', 'pg-cron'))
         self.assertEqual(deb_identity({'externalRefs': []}), ('', ''))
 
     def test_versioned_debian_source_qualifier_excludes_version_from_identity(self):
