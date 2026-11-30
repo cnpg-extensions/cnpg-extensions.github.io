@@ -1,8 +1,4 @@
 {
-  "ogr-fdw": {
-    "repository": "https://github.com/pramsey/pgsql-ogr-fdw",
-    "evidence": "Generated upstream project link"
-  },
   "pltcl": {
     "repository": "https://git.postgresql.org/gitweb/?p=postgresql.git",
     "evidence": "https://www.postgresql.org/docs/current/git.html",
