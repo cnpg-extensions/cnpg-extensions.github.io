@@ -1,6 +1,6 @@
 {{ define "main" }}
 <section class="wrap catalog-page"><h1 class="sr-only">Extensions</h1>
-<div class="catalog-toolbar"><div class="catalog-search-heading"><label class="search-label" for="extension-search">Search extensions</label><a class="catalog-request" href="https://github.com/cnpg-extensions/postgres-extensions-containers/blob/main/CONTRIBUTING_NEW_EXTENSION.md" target="_blank" rel="noopener noreferrer">Add an extension ↗</a></div><div class="search-box"><span aria-hidden="true">⌕</span><input id="extension-search" type="search" placeholder="Search by name, capability, or license…" autocomplete="off"></div>
+<div class="catalog-toolbar"><div class="catalog-search-heading"><label class="search-label" for="extension-search">Search extensions</label><a class="catalog-request" href="https://github.com/cnpg-extensions/postgres-extensions-containers/blob/main/CONTRIBUTING_NEW_EXTENSION.md" target="_blank" rel="noopener noreferrer">Add an extension ↗</a></div><div class="search-box"><span aria-hidden="true">⌕</span><input id="extension-search" type="search" aria-keyshortcuts="/" placeholder="Search by name, capability, or license…" autocomplete="off"></div>
 <div class="filter-row">
 <label>PostgreSQL major<select id="filter-pg"><option value="">All majors</option>
 {{ $majors := slice }}{{ range hugo.Data.generated.extensions }}{{ $majors = $majors | append .pgVersions }}{{ end }}
