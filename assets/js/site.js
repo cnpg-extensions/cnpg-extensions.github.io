@@ -247,6 +247,17 @@ if (extensionBrowser) {
  }
 }
 
+const catalogSearch = search || document.getElementById('sidebar-extension-search');
+if (catalogSearch) {
+ document.addEventListener('keydown', event => {
+  if (event.key !== '/' || event.ctrlKey || event.metaKey || event.altKey || event.isComposing || event.defaultPrevented) return;
+  if (event.target.isContentEditable || event.target.closest?.('input, textarea, select')) return;
+  event.preventDefault();
+  if (extensionBrowser) extensionBrowser.open = true;
+  catalogSearch.focus();
+ });
+}
+
 const guide = document.querySelector('.guide-page');
 if (guide) {
  const outline = guide.querySelector('.guide-outline');

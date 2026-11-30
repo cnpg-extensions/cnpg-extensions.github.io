@@ -21,15 +21,15 @@ See example captured command output for [OGR FDW](https://github.com/cnpg-extens
 
 ## Find the image reference {#find-the-image-reference}
 
-Set `IMAGE` once; the examples throughout the rest of this page reuse it. Choose a digest-pinned image reference from its extension page, such as pg_cron:
+Set `IMAGE` once; the examples throughout the rest of this page reuse it. This example uses the http extension on PostgreSQL 19 Trixie.
 
 ```sh
-IMAGE='ghcr.io/cnpg-extensions/pg-cron:1.6.8-202611130420-18-trixie@sha256:1f3eec1740ffa0c2856bb652883f031813cccbfc26134b82ba770cb63169a190'
+IMAGE='ghcr.io/cnpg-extensions/http:1.7.2-202611281408-19-trixie@sha256:34cdb2037db83e8738d06cb422944c20b1ac85ace625a55197e07cc73b847dd9'
 ```
 
 ## Verify an image {#verify-the-publisher}
 
-Install [Cosign](https://docs.sigstore.dev/cosign/system_config/installation/) to verify the image signature.
+Install [Cosign v3](https://docs.sigstore.dev/cosign/system_config/installation/) to verify the image signature.
 
 Select the exact workflow identity for its publisher and build type:
 
@@ -48,8 +48,7 @@ IDENTITY='https://github.com/cnpg-extensions/postgres-extensions-containers/.git
 
 cosign verify "$IMAGE" \
   --certificate-identity="$IDENTITY" \
-  --certificate-oidc-issuer='https://token.actions.githubusercontent.com' \
-  --new-bundle-format=false
+  --certificate-oidc-issuer='https://token.actions.githubusercontent.com'
 ```
 
 Check for a successful verification. A valid index signature binds the platform manifests and their attached SBOM and BuildKit provenance.
@@ -84,7 +83,29 @@ For a single-platform index, use `.SBOM.SPDX`. Inspect both architectures if you
 
 {{< disclosure title="View a real package and license example" >}}
 
-{{< evidence-example >}}
+First five package records from the pinned HTTP image’s `linux/amd64` SBOM:
+
+```text
+libbrotli1	1.1.0-2+deb13u1
+libcurl4t64	8.14.1-2+deb13u7
+libnghttp2-14	1.64.0-1.1+deb13u2
+libnghttp3-9	1.8.0-1
+libpsl5t64	0.21.2-1.1+b1
+```
+
+License fields for `postgresql-19-http`:
+
+```json
+{
+  "name": "postgresql-19-http",
+  "versionInfo": "1.7.2-2.pgdg13+3",
+  "licenseDeclared": "MIT",
+  "licenseConcluded": "NOASSERTION",
+  "licenseInfoFromFiles": null
+}
+```
+
+[Download the current PG19 Trixie amd64 SBOM](../reports/http/trixie-pg19-amd64.spdx.json).
 
 {{< /disclosure >}}
 
@@ -97,7 +118,7 @@ jq -r '.packages[] |
   [.name, .versionInfo, .licenseDeclared, .licenseConcluded] |
   @tsv' image.spdx.json
 
-PACKAGE='postgresql-18-cron'
+PACKAGE='postgresql-19-http'
 jq --arg name "$PACKAGE" '.packages[] |
   select(.name == $name) |
   {name, versionInfo, licenseDeclared, licenseConcluded,
@@ -106,7 +127,7 @@ jq --arg name "$PACKAGE" '.packages[] |
 
 The expandable example above shows output from an actual published SBOM. The extension pages expose the same fields for every package, plus any extracted license texts. A recipe's top-level license is not a substitute for the complete container inventory.
 
-`NOASSERTION` means the document makes no assertion. `LicenseRef-…` can refer to custom or unclassified terms. Preserve `AND` and `OR` expressions when assessing obligations; do not treat them as interchangeable. Alternatively, install [Grant](https://github.com/anchore/grant) for license reports:
+`NOASSERTION` means the document makes no assertion. `LicenseRef-…` can refer to custom or unclassified terms. Preserve `AND` and `OR` expressions when assessing obligations; do not treat them as interchangeable. Alternatively, install [Grant](https://github.com/anchore/grant) for license reports. To filter, copy a license expression from the first command’s output:
 
 ```sh
 grant list image.spdx.json
@@ -123,7 +144,7 @@ Use the digest-pinned `IMAGE` and matching `image.spdx.json` from the steps abov
 
 ```sh
 PLATFORM=linux/amd64
-NOTICE=licenses/libgomp1/copyright
+NOTICE=licenses/librtmp1/copyright
 
 CONTAINER=$(docker create --platform "$PLATFORM" "$IMAGE" /unused)
 docker cp "$CONTAINER:/$NOTICE" ./original-notice
@@ -153,7 +174,8 @@ A successful check prints `original-notice: OK`. If the checksum is missing or d
 If you are starting with a 64-character notice checksum from `grant list`, find its file paths first:
 
 ```sh
-CHECKSUM='REPLACE_WITH_NOTICE_SHA256'
+CHECKSUM='4302abcc1ea1b6cbe8d19c79b892acf78878030220210707c19006828866207c'
+grant list image.spdx.json "$CHECKSUM"
 jq -r --arg checksum "$CHECKSUM" '
   .files[]? |
   select(any(.checksums[]?;
@@ -161,7 +183,7 @@ jq -r --arg checksum "$CHECKSUM" '
   .fileName' image.spdx.json
 ```
 
-Several paths may contain identical copies of a notice; choose one. A named reference such as `LicenseRef-citus` is not itself a checksum. Shared package notices may cover multiple libraries and more code than a single shipped binary.
+Here Grant identifies the dependency `librtmp1`, and the SBOM gives the path `licenses/librtmp1/copyright`. Several paths may contain identical copies of a notice; choose one. Shared package notices may cover multiple libraries and more code than a single shipped binary.
 
 {{< /disclosure >}}
 
@@ -229,7 +251,7 @@ from [OpenSSF](https://github.com/ossf/scorecard/releases/tag/v5.6.0), verify it
 release checksum, and supply a GitHub API token through `GITHUB_AUTH_TOKEN`:
 
 ```sh
-scorecard --repo=https://github.com/pgvector/pgvector --show-details --format=json > pgvector-scorecard.json
+scorecard --repo=https://github.com/pramsey/pgsql-http --show-details --format=json > http-scorecard.json
 ```
 
 These checks inspect upstream repository practices, not the installed image.
