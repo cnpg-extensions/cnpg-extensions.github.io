@@ -433,10 +433,8 @@ def main():
     (ROOT/'static/catalog.json').write_text(json.dumps({'generatedAt':NOW,'sourceRefreshedAt':source_refreshed_at,'extensions':search}))
     # Keep the top-level setup in sync with the published README, without manually duplicating YAML.
     readme=(CACHE/'source/README.md').read_text()
-    requirements='## Requirements'+readme.split('## Requirements',1)[1].split('\n---',1)[0]
-    quick=readme.split('## Quick start',1)[1].split('\n## Supported Extensions',1)[0].strip().rstrip('-\n')
     (ROOT/'content/getting-started.md').write_text('---\ntitle: Get started\nurl: /get-started/\naliases: [/getting-started/]\ndescription: Configure alerts, install the catalog, and enable extensions in your databases.\n---\n'+
-        getting_started(readme_html(requirements+'\n\n'+quick,REPOS['source'],commits['source'],'README.md',routes,depth=1)))
+        readme_html(getting_started(readme),REPOS['source'],commits['source'],'README.md',routes,depth=1))
     subprocess.run([sys.executable, str(ROOT/'scripts/overview_metadata.py')], check=True)
     from scorecard_data import generate_scorecards
     timed("scorecards")(generate_scorecards)()
