@@ -27,7 +27,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           # renovate: datasource=github-releases depName=ossf/scorecard
-          SCORECARD_VERSION: "5.6.0"
+          SCORECARD_VERSION: "5.7.0"
         run: |
           mkdir -p .tools/scorecard-download
           gh release download "v${SCORECARD_VERSION}" --repo ossf/scorecard --dir .tools/scorecard-download \

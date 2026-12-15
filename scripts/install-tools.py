@@ -3,7 +3,7 @@
 import urllib.request, hashlib, tarfile, io
 from pathlib import Path
 # renovate: datasource=github-releases depName=gohugoio/hugo
-HUGO_VERSION = "0.170.1"
+HUGO_VERSION = "0.171.0"
 # renovate: datasource=github-releases depName=anchore/grype
 GRYPE_VERSION = "0.122.1"
 # renovate: datasource=github-releases depName=google/osv-scanner
